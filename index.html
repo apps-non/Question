@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jyoti ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', cursive;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff5f6d, #ffc371);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        color: #e6005c;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        max-width: 420px;
+        position: relative;
+        z-index: 2;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 { margin-bottom: 10px; }
+    p { font-size: 18px; }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    .yes-btn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    .yes-btn:hover {
+        transform: scale(1.1);
+        background-color: #e6004c;
+    }
+
+    .no-btn {
+        background-color: #888;
+        color: white;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 22px;
+        min-height: 40px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff3366;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) scale(0.5); }
+        100% { transform: translateY(-10vh) scale(1.5); }
+    }
+
+    .petal {
+        position: absolute;
+        font-size: 20px;
+        animation: fall linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>Hey Jyoti 💖</h1>
+    <p>I have something special to ask you</p>
+    <h2>Will you be my Valentine 🌹</h2>
+
+    <button class="yes-btn" onclick="sayYes()">Yes 💘</button>
+    <button class="no-btn" id="noBtn" onmouseover="moveNo()">No 😢</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function sayYes() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("card").innerHTML = `
+        <h1>I LOVE YOU JYOTI ❤️</h1>
+        <p>You are my favorite person in this world</p>
+        <div style="font-size:50px;">🌹🌹🌹🌹🌹</div>
+        <p style="margin-top:15px;">Forever with you</p>
+    `;
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+setInterval(() => {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 9000);
+}, 500);
+</script>
+
+</body>
+</html>
